@@ -69,22 +69,10 @@ const Careers: React.FC = () => {
         return;
       }
 
-      const fd = new FormData();
-      fd.append('nombre', data.name);
-      fd.append('email', data.email);
-      fd.append('telefono', data.phone ?? '');
-      fd.append('cv', file, file.name);
+      // SIMULACIÓN DE ENVÍO (modo demo)
+      await new Promise((resolve) => setTimeout(resolve, 1200));
 
-      // ahora pega al endpoint de Netlify Function
-      const resp = await fetch("/.netlify/functions/sendMail", {
-        method: "POST",
-        body: fd
-      });
-
-      const json = await resp.json().catch(() => ({}));
-      if (!resp.ok || !json?.ok) throw new Error(json?.error || 'Error al enviar. Intenta de nuevo.');
-
-      toast.success('¡Gracias por tu postulación!');
+      toast.success('¡Gracias por tu postulación! (modo demostración)');
       reset();
       setFileName('');
       if (fileInputRef.current) fileInputRef.current.value = '';

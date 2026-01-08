@@ -1,19 +1,19 @@
 import React, { useRef } from 'react';
-import emailjs from 'emailjs-com';
+//import emailjs from 'emailjs-com';
 
 const CotizacionForm = () => {
   const formRef = useRef<HTMLFormElement>(null);
 
-  const sendEmail = (e: React.FormEvent) => {
+  /*const sendEmail = (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!formRef.current) return;
 
     emailjs.sendForm(
-      '0',    // ← Reemplazá con el ID de tu servicio (ej: service_gmail)
-      'template_kqs43hq',   // ← Reemplazá con el ID del template que creaste
+      '0',    
+      'template_kqs43hq',   
       formRef.current,
-      'KQnz8g33XZBRoK_aA'     // ← Reemplazá con tu public key (user ID)
+      'KQnz8g33XZBRoK_aA'     
     )
     .then(() => {
       alert('Solicitud enviada correctamente');
@@ -23,7 +23,19 @@ const CotizacionForm = () => {
       console.error('Error al enviar la solicitud:', error);
       alert('Hubo un problema. Intentá de nuevo.');
     });
+  };*/
+  const sendEmail = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!formRef.current) return;
+
+    // Simulación de envío (modo demo)
+    setTimeout(() => {
+      alert('Solicitud enviada correctamente (modo demostración)');
+      formRef.current?.reset();
+    }, 1000);
   };
+
 
   return (
     <form ref={formRef} onSubmit={sendEmail} className="space-y-4 max-w-xl mx-auto">
